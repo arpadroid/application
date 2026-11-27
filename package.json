@@ -38,19 +38,19 @@
     },
     "homepage": "https://github.com/arpadroid/application#readme",
     "peerDependencies": {
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/tools": "file:../tools",
-        "@arpadroid/ui": "file:../ui",
-        "@arpadroid/services": "file:../services",
-        "@arpadroid/resources": "file:../resources",
         "@arpadroid/context": "file:../context",
-        "@arpadroid/navigation": "file:../navigation",
-        "@arpadroid/messages": "file:../messages",
         "@arpadroid/i18n": "file:../i18n",
+        "@arpadroid/list-manager": "file:../list-manager",
         "@arpadroid/lists": "file:../lists",
-        "@arpadroid/list-manager": "file:../list-manager"
+        "@arpadroid/messages": "file:../messages",
+        "@arpadroid/module": "file:../module",
+        "@arpadroid/navigation": "file:../navigation",
+        "@arpadroid/resources": "file:../resources",
+        "@arpadroid/services": "file:../services",
+        "@arpadroid/tools": "file:../tools",
+        "@arpadroid/ui": "file:../ui"
     },
     "devDependencies": {
-        "@babel/preset-env": "^8.0.2"
+        "@babel/preset-env": "^8.0.7"
     }
 }
