@@ -4,41 +4,30 @@ const html = String.raw;
 class PageLogo extends PageElement {
     getDefaultConfig() {
         return mergeObjects(super.getDefaultConfig(), {
-            image: undefined,
-            link: undefined,
-            text: 'Site logo'
+            logoImage: undefined,
+            logoLink: undefined,
         });
     }
 
+    async $preRender() {
+        if (this.page) {
+            this.handlePropsWithFallback(['logo', 'logoImage', 'logoLink'], this.page);
+        }
+        return true;
+    }
+
+    $renderBlueprint() {
+        return html`
+            <arpa-node name="text" can-render="logo && !logoLink">{logo}</arpa-node>
+            <arpa-node name="image" src="{logoImage}" alt="{logoText}" can-render="logoImage"></arpa-node>
+            <arpa-node name="link" tag="arpa-link" link="{logoLink}" can-render="logoLink">
+                {logo}{image}
+            </arpa-node>
+        `;
+    }
+
     $renderTemplate() {
-        let content = this.getLogoText();
-
-        const logoImage = this.getLogoImage();
-        if (logoImage) {
-            content += html`<arpa-image
-                className="pageLogo__image"
-                src="${logoImage}"
-                alt="${this.getProp('text')}"
-            ></arpa-image>`;
-        }
-        const logoLink = this.getLogoLink();
-        if (logoLink) {
-            content = html`<a className="pageLogo__link" href="${logoLink}">${content}</a>`;
-        }
-
-        return content;
-    }
-
-    getLogoText() {
-        return this.page?._config?.logo || this.getProp('text') || '';
-    }
-
-    getLogoImage() {
-        return this.page?._config?.logoImage || this.getProp('image');
-    }
-
-    getLogoLink() {
-        return this.page?._config?.logoLink || this.getProp('link');
+        return html` {text} {image} {link} `;
     }
 }
 

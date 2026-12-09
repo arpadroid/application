@@ -1,16 +1,15 @@
 /**
  * @typedef {import('../page/page.js').default} Page
  */
-import { ArpaElement } from '@arpadroid/ui';
+import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 
 class PageElement extends ArpaElement {
     $initialize() {
         this._initializePage();
     }
-    
+
     _initializePage() {
-        /** @type {Page} */
-        this.page = /** @type {Page} */ (this.closest('arpa-page, .arpaPage'));
+        this.page = /** @type {Page} */ (getArpaElementMatch(this, el => el.classList?.contains('arpaPage')));
         return this.page;
     }
 

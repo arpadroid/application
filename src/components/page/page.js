@@ -16,33 +16,12 @@ class Page extends ArpaElement {
         /** @type {PageConfigType} */
         const config = {
             id: undefined,
-            title: '',
+            pageTitle: '',
             className: 'arpaPage',
             logoLink: '/',
             logo: 'Page logo'
-            // nodesConfig: {
-            //     title: { tag: 'page-title', canRender: true },
-            //     headerRhs: {},
-            //     headerLhs: {},
-            //     primaryNav: { tag: 'primary-nav', id: 'primary-nav' },
-            //     secondaryNav: { tag: 'secondary-nav', id: 'secondary-nav' },
-            //     // userNav: { tag: 'user-nav' },
-            //     mobileNav: { tag: 'mobile-nav' },
-            //     lhsNav: { tag: 'side-nav', id: 'lhs-nav' },
-            //     rhsNav: { tag: 'side-nav', id: 'rhs-nav' },
-            //     leftColumn: { canRender: true, tag: 'aside' },
-            //     content: { tag: 'page-content', attr: { role: 'main' } },
-            //     rightColumn: { tag: 'aside' },
-            //     footerNav: { tag: 'nav-list', id: 'footer-nav' },
-            //     footerContent: {},
-            //     messages: { tag: 'arpa-messages', id: 'notifications', canRender: true }
-            // }
         };
         return super.getDefaultConfig(config);
-    }
-
-    $renderBlueprint2() {
-        return html` <arpa-node name="layout"> </arpa-node> `;
     }
 
     $renderBlueprint() {
@@ -55,56 +34,66 @@ class Page extends ArpaElement {
 
                     <arpa-node name="primaryNav" tag="primary-nav" id="primary-nav"></arpa-node>
 
-                    <arpa-node name="headerRhs"></arpa-node>
+                    <arpa-node name="headerRhs">
+                        <arpa-node name="secondaryNav" tag="icon-menu" id="secondary-nav"></arpa-node>
+                    </arpa-node>
                 </arpa-node>
                 <arpa-node name="headerBottom">
-                    <arpa-node name="secondaryNav" tag="secondary-nav" id="secondary-nav"></arpa-node>
-                    <arpa-node name="tertiaryNav" tag="tertiary-nav" id="tertiary-nav"></arpa-node>
+                    <arpa-node name="tertiaryNav" tag="icon-menu" id="tertiary-nav"></arpa-node>
                 </arpa-node>
 
                 <arpa-node name="mobileNav" tag="mobile-nav"></arpa-node>
             </arpa-node>
 
-            <arpa-node name="body">
-                <arpa-node name="lhsNav" tag="side-nav" id="lhs-nav"></arpa-node>
+            <arpa-node name="outerBody">
+                <arpa-node name="lhsNav" tag="side-nav" id="lhs-nav" class="sideNav--left"></arpa-node>
+                <arpa-node name="body">
+                    <arpa-node name="bodyFrame">
+                        <arpa-node
+                            name="messages"
+                            tag="arpa-messages"
+                            id="notifications"
+                            must-render
+                        ></arpa-node>
 
-                <arpa-node name="bodyFrame">
-                    <arpa-node name="messages" tag="arpa-messages" id="notifications" must-render></arpa-node>
+                        <arpa-node name="bodyLayout">
+                            <arpa-node name="leftColumn" tag="aside"></arpa-node>
 
-                    <arpa-node name="bodyLayout">
-                        <arpa-node name="leftColumn" tag="aside"></arpa-node>
+                            <arpa-node name="bodyContent" tag="main" role="main">
+                                <arpa-node name="contentHeader">
+                                    <arpa-node name="titleWrapper">
+                                        <arpa-node name="titleIcon" tag="arpa-icon"></arpa-node>
+                                        <arpa-node name="pageTitle" tag="h1"></arpa-node>
+                                        <arpa-node name="titleRhsIcon" tag="arpa-icon"></arpa-node>
+                                    </arpa-node>
+                                </arpa-node>
+                                <arpa-node
+                                    name="content"
+                                    tag="section"
+                                    class="pageContent__body"
+                                    zone="content-body"
+                                    is-content
+                                ></arpa-node>
 
-                        <arpa-node name="bodyContent" role="main">
-                            <arpa-node name="contentHeader">
-                                <arpa-node name="title" tag="page-title"></arpa-node>
+                                <arpa-node name="contentFooter"></arpa-node>
                             </arpa-node>
-                            <arpa-node
-                                name="content"
-                                tag="section"
-                                class="pageContent__body"
-                                zone="content-body"
-                                is-content
-                            ></arpa-node>
 
-                            <arpa-node name="contentFooter"></arpa-node>
+                            <arpa-node name="rightColumn" tag="aside"></arpa-node>
                         </arpa-node>
-
-                        <arpa-node name="rightColumn" tag="aside"></arpa-node>
+                        <arpa-node name="bodyFooter"></arpa-node>
+                        <arpa-node name="footer" tag="footer">
+                            <arpa-node name="footerNav"></arpa-node>
+                        </arpa-node>
                     </arpa-node>
-                    <arpa-node name="bodyFooter"></arpa-node>
                 </arpa-node>
-                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav"></arpa-node>
-            </arpa-node>
-            <arpa-node name="footer" tag="footer">
-                <arpa-node name="footerContent"> </arpa-node>
-                <arpa-node name="footerNav"></arpa-node>
+                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right"></arpa-node>
             </arpa-node>
         `;
     }
 
     $renderTemplate() {
         return html`
-            <arpa-node name="layout"> {header} {body} {footer} </arpa-node>
+            <arpa-node name="layout"> {header} {outerBody}</arpa-node>
             <arpa-node name="overlay"></arpa-node>
         `;
     }
