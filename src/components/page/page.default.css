@@ -1,8 +1,15 @@
 .arpaPage {
+    /* Header Vars */
+    --page-header-v-padding: 0.75rem;
+    --page-header-h-padding: 1.5rem;
+    --page-header-height: 4rem;
+
+    /* Page Vars */
     --page-content-padding: 1rem;
     --page-min-column-width: 12.5rem;
     --page-padding: 1rem;
     --page-content-gap: 1.5rem;
+    --page-control-gap: 0.5rem;
     --page-content-font-size: clamp(1rem, 1.2vw, 1.2rem);
     --page-content-line-height: clamp(1.2, 1.75, 2);
     --page-title-size: clamp(1.4rem, 2vw, 1.75rem);
@@ -25,35 +32,39 @@
 }
 
 .arpaPage__header {
-    z-index: 2;
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     min-width: 100%;
     padding: 0;
-    box-shadow: 0.25rem 0.25rem 0.25rem #e5e5e5;
+    padding: var(--page-header-v-padding) var(--page-header-h-padding);
+    anchor-name: --site-header;
+    background: var(--grey-30);
+    box-shadow: 0 1rem 1.125rem 0 #00000010;
+}
+
+.arpaPage__logo {
+    margin-right: 1.5rem;
+}
+
+.arpaPage__headerRhs {
+    display: flex;
+    gap: var(--page-control-gap);
+    align-items: center;
+    margin-left: auto;
 }
 
 .arpaPage__headerTop {
     display: flex;
     flex-wrap: nowrap;
-    gap: 3rem;
-    align-items: baseline;
+    gap: 0.5rem;
+    align-items: center;
     width: 100%;
-    padding: clamp(1rem, 1.2vw, 2rem) var(--page-padding) clamp(0.75rem, 1.2vw, 1.5rem);
-    padding: 0.5rem 1rem 1rem;
 }
 
-.arpaPage__lhsNav {
-    margin-right: 0.5rem;
-    box-shadow: 0.25rem 0.25rem 0.25rem #e5e5e5;
-}
-
-.arpaPage__rhsNav {
-    margin-left: 0.5rem;
-    box-shadow: -0.25rem 0.25rem 0.25rem #e5e5e5;
-}
+/** Side Nav */
 
 .arpaPage__headerBottom {
     width: 100%;
@@ -69,6 +80,7 @@
     justify-content: center;
     justify-content: flex-start;
     justify-items: flex-start;
+    padding: 0 var(--page-padding);
     margin-right: auto;
 
     nav-link {
@@ -78,7 +90,6 @@
 }
 
 .arpaPage__secondaryNav {
-    top: 0.5rem;
     width: auto;
     margin-left: auto;
 }
@@ -95,9 +106,12 @@
 }
 
 .arpaPage__outerBody {
+    position: relative;
     display: flex;
     flex-wrap: nowrap;
     width: 100%;
+    background: linear-gradient(to bottom, #fff 0%, #fafafa 45%, #f4f4f5 100%);
+    background-attachment: fixed;
 }
 
 .arpaPage__body {
@@ -220,6 +234,14 @@
 }
 
 @container page-layout (width <= 800px) {
+    .arpaPage__bodyContent,
+    .arpaPage__content,
+    .arpaPage__leftColumn,
+    .arpaPage__rightColumn {
+        width: 100%;
+        max-width: 100%;
+    }
+
     .arpaPage__bodyLayout:has(.arpaPage__leftColumn):has(.arpaPage__rightColumn) {
         flex-direction: column;
 
@@ -227,15 +249,27 @@
             order: -1;
         }
     }
-
-    .arpaPage__leftColumn,
-    .arpaPage__rightColumn {
-        max-width: 100%;
-    }
 }
 
 @container page-layout (width <= 550px) {
     .arpaPage__bodyLayout:has(.arpaPage__leftColumn):not(:has(.arpaPage__rightColumn)) {
         flex-direction: column;
+    }
+}
+
+@container page-layout (width > 2200px) {
+    .arpaPage__bodyLayout {
+        padding-top: 3rem;
+    }
+}
+
+@media (width <= 480px) {
+    .arpaPage {
+        --page-content-padding: 0;
+        --page-content-gap: 0.75rem;
+    }
+
+    .arpaPage__header {
+        padding: 0;
     }
 }

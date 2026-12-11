@@ -1,5 +1,6 @@
 /**
  * @typedef {import('./page.types').PageConfigType} PageConfigType
+ * @typedef {import('@arpadroid/navigation').SideNav} SideNav
  */
 import { ArpaElement } from '@arpadroid/ui';
 import { defineCustomElement } from '@arpadroid/tools';
@@ -19,7 +20,8 @@ class Page extends ArpaElement {
             pageTitle: '',
             className: 'arpaPage',
             logoLink: '/',
-            logo: 'Page logo'
+            logo: 'Page logo',
+            mobileNavMax: 900
         };
         return super.getDefaultConfig(config);
     }
@@ -28,18 +30,36 @@ class Page extends ArpaElement {
         return html`
             <arpa-node tag="header" name="header">
                 <arpa-node name="headerTop">
+                    <arpa-portal name="mobile-nav-left" max-width="{mobileNavMax}">
+                        <template>
+                            <icon-button icon="menu" on-click="{toggleLhsNav}"></icon-button>
+                        </template>
+                    </arpa-portal>
+
                     <arpa-node name="logo" tag="page-logo"></arpa-node>
 
                     <arpa-node name="headerLhs"></arpa-node>
 
-                    <arpa-node name="primaryNav" tag="primary-nav" id="primary-nav"></arpa-node>
+                    <arpa-node
+                        name="primaryNav"
+                        tag="primary-nav"
+                        id="primary-nav"
+                        portal="primary-nav-mobile"
+                    ></arpa-node>
 
                     <arpa-node name="headerRhs">
                         <arpa-node name="secondaryNav" tag="icon-menu" id="secondary-nav"></arpa-node>
+                        <arpa-portal name="mobile-nav-right" max-width="{mobileNavMax}">
+                            <template>
+                                <icon-button icon="menu" on-click="{toggleRhsNav}"></icon-button>
+                            </template>
+                        </arpa-portal>
                     </arpa-node>
                 </arpa-node>
+
                 <arpa-node name="headerBottom">
                     <arpa-node name="tertiaryNav" tag="icon-menu" id="tertiary-nav"></arpa-node>
+                    <arpa-portal name="primary-nav-mobile" max-width="{mobileNavMax}"></arpa-portal>
                 </arpa-node>
 
                 <arpa-node name="mobileNav" tag="mobile-nav"></arpa-node>
@@ -47,6 +67,7 @@ class Page extends ArpaElement {
 
             <arpa-node name="outerBody">
                 <arpa-node name="lhsNav" tag="side-nav" id="lhs-nav" class="sideNav--left"></arpa-node>
+
                 <arpa-node name="body">
                     <arpa-node name="bodyFrame">
                         <arpa-node
@@ -67,6 +88,7 @@ class Page extends ArpaElement {
                                         <arpa-node name="titleRhsIcon" tag="arpa-icon"></arpa-node>
                                     </arpa-node>
                                 </arpa-node>
+
                                 <arpa-node
                                     name="content"
                                     tag="section"
@@ -80,15 +102,35 @@ class Page extends ArpaElement {
 
                             <arpa-node name="rightColumn" tag="aside"></arpa-node>
                         </arpa-node>
+
                         <arpa-node name="bodyFooter"></arpa-node>
+
                         <arpa-node name="footer" tag="footer">
                             <arpa-node name="footerNav"></arpa-node>
                         </arpa-node>
                     </arpa-node>
                 </arpa-node>
-                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right"></arpa-node>
+
+                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right"> </arpa-node>
             </arpa-node>
         `;
+    }
+
+    async $initializeNodes() {
+        await super.$initializeNodes();
+        this.lhsNav = /** @type {SideNav} */ (this.nodes.lhsNav);
+        this.rhsNav = /** @type {SideNav} */ (this.nodes.rhsNav);
+        return true;
+    }
+
+    /** @param {MouseEvent} event */
+    toggleLhsNav(event) {
+        this.lhsNav?.toggleNav(event);
+    }
+
+    /** @param {MouseEvent} event */
+    toggleRhsNav(event) {
+        this.rhsNav?.toggleNav(event);
     }
 
     $renderTemplate() {

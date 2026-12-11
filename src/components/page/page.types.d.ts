@@ -7,4 +7,5 @@ export type PageConfigType = ArpaElementConfigType & {
     logoImage?: string;
     logo?: string;
     layoutType?: 'default' | 'fullscreen' | string;
+    mobileNavMax?: number;
 };
