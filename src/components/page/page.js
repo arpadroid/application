@@ -9,10 +9,8 @@ const html = String.raw;
 class Page extends ArpaElement {
     /** @type {PageConfigType} */
     _config = this._config;
-    /**
-     * Returns the default config.
-     * @returns {PageConfigType}
-     */
+
+    /** @returns {PageConfigType} */
     getDefaultConfig() {
         /** @type {PageConfigType} */
         const config = {
@@ -21,7 +19,7 @@ class Page extends ArpaElement {
             className: 'arpaPage',
             logoLink: '/',
             logo: 'Page logo',
-            mobileNavMax: 900
+            mobileNavMax: 700
         };
         return super.getDefaultConfig(config);
     }
@@ -30,7 +28,11 @@ class Page extends ArpaElement {
         return html`
             <arpa-node tag="header" name="header">
                 <arpa-node name="headerTop">
-                    <arpa-portal name="mobile-nav-left" max-width="{mobileNavMax}">
+                    <arpa-portal
+                        name="mobile-nav-left"
+                        max-width="{mobileNavMax}"
+                        $on-connect="{onMobileNavConnected}"
+                    >
                         <template>
                             <icon-button icon="menu" on-click="{toggleLhsNav}"></icon-button>
                         </template>
@@ -42,16 +44,27 @@ class Page extends ArpaElement {
 
                     <arpa-node
                         name="primaryNav"
-                        tag="primary-nav"
+                        tag="nav-list"
                         id="primary-nav"
                         portal="primary-nav-mobile"
                     ></arpa-node>
+                    <arpa-portal name="primary-nav-mobile" min-width="900"> </arpa-portal>
 
                     <arpa-node name="headerRhs">
-                        <arpa-node name="secondaryNav" tag="icon-menu" id="secondary-nav"></arpa-node>
+                        <arpa-node name="secondaryNav" tag="icon-menu" id="secondary-nav">
+                            <!--  Primary Nav is part of secondary nav on mobile-->
+                            <arpa-zone name="nav">
+                                <arpa-portal
+                                    name="primary-nav-mobile"
+                                    max-width="479"
+                                    $on-connect="{onPrimaryNavInIconMenu}"
+                                    $on-disconnect="{onPrimaryNavOutOfIconMenu}"
+                                ></arpa-portal>
+                            </arpa-zone>
+                        </arpa-node>
                         <arpa-portal name="mobile-nav-right" max-width="{mobileNavMax}">
                             <template>
-                                <icon-button icon="menu" on-click="{toggleRhsNav}"></icon-button>
+                                <icon-button icon="settings" on-click="{toggleRhsNav}"></icon-button>
                             </template>
                         </arpa-portal>
                     </arpa-node>
@@ -59,7 +72,7 @@ class Page extends ArpaElement {
 
                 <arpa-node name="headerBottom">
                     <arpa-node name="tertiaryNav" tag="icon-menu" id="tertiary-nav"></arpa-node>
-                    <arpa-portal name="primary-nav-mobile" max-width="{mobileNavMax}"></arpa-portal>
+                    <arpa-portal name="primary-nav-mobile" min-width="480" max-width="899"></arpa-portal>
                 </arpa-node>
 
                 <arpa-node name="mobileNav" tag="mobile-nav"></arpa-node>
@@ -78,9 +91,11 @@ class Page extends ArpaElement {
                         ></arpa-node>
 
                         <arpa-node name="bodyLayout">
-                            <arpa-node name="leftColumn" tag="aside"></arpa-node>
+                            <arpa-node name="leftColumn" tag="aside" portal="left-column-narrow"></arpa-node>
 
                             <arpa-node name="bodyContent" tag="main" role="main">
+                                <arpa-portal name="left-column-narrow" max-width="1536"></arpa-portal>
+
                                 <arpa-node name="contentHeader">
                                     <arpa-node name="titleWrapper">
                                         <arpa-node name="titleIcon" tag="arpa-icon"></arpa-node>
@@ -95,7 +110,8 @@ class Page extends ArpaElement {
                                     class="pageContent__body"
                                     zone="content-body"
                                     is-content
-                                ></arpa-node>
+                                >
+                                </arpa-node>
 
                                 <arpa-node name="contentFooter"></arpa-node>
                             </arpa-node>
@@ -111,9 +127,30 @@ class Page extends ArpaElement {
                     </arpa-node>
                 </arpa-node>
 
-                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right"> </arpa-node>
+                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right" icon="settings">
+                </arpa-node>
             </arpa-node>
         `;
+    }
+
+    /** @param {{ elements: Element[] }} payload */
+    onPrimaryNavOutOfIconMenu(payload) {
+        payload.elements.forEach(el => {
+            el?.querySelectorAll('nav-link')?.forEach(link => link.classList?.remove('comboBox__item'));
+        });
+    }
+
+    /** @param {{ elements: Element[] }} payload */
+    onPrimaryNavInIconMenu(payload) {
+        payload.elements.forEach(el => {
+            el?.querySelectorAll('nav-link')?.forEach(link => link.classList?.add('comboBox__item'));
+        });
+    }
+
+    onMobileNavConnected() {
+        console.log('onMobileNavConnected');
+        this.lhsNav?.close();
+        this.rhsNav?.close();
     }
 
     async $initializeNodes() {
@@ -139,10 +176,6 @@ class Page extends ArpaElement {
             <arpa-node name="overlay"></arpa-node>
         `;
     }
-
-    // renderMobileNav() {
-    //     return this.renderChild('mobileNav');
-    // }
 }
 
 defineCustomElement('arpa-page', Page);

@@ -6,7 +6,7 @@
 
     /* Page Vars */
     --page-content-padding: 1rem;
-    --page-min-column-width: 12.5rem;
+    --page-min-column-width: 15.5rem;
     --page-padding: 1rem;
     --page-content-gap: 1.5rem;
     --page-control-gap: 0.5rem;
@@ -20,6 +20,10 @@
     display: flex;
     flex-direction: row;
     height: 100dvh;
+
+    side-nav {
+        top: var(--page-header-height);
+    }
 }
 
 .arpaPage__layout {
@@ -32,12 +36,16 @@
 }
 
 .arpaPage__header {
-    position: relative;
+    position: sticky;
+    top: 0;
+    z-index: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
     width: 100%;
     min-width: 100%;
+    height: var(--page-header-height);
+    min-height: var(--page-header-height);
     padding: 0;
     padding: var(--page-header-v-padding) var(--page-header-h-padding);
     anchor-name: --site-header;
@@ -54,6 +62,10 @@
     gap: var(--page-control-gap);
     align-items: center;
     margin-left: auto;
+
+    .comboBox {
+        position-area: bottom span-left;
+    }
 }
 
 .arpaPage__headerTop {
@@ -64,29 +76,35 @@
     width: 100%;
 }
 
-/** Side Nav */
-
-.arpaPage__headerBottom {
-    width: 100%;
+.arpaPage__headerTop > .arpaPage__primaryNav {
+    top: 0.5rem;
 }
 
-.arpaPage__primaryNav {
+arpa-portal[name='primary-nav-mobile'][min-width='900'] .arpaPage__primaryNav,
+arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     position: relative;
     top: 0.125rem;
     display: flex;
     flex: 0 1 auto;
     flex-wrap: wrap;
     gap: 0 1rem;
-    justify-content: center;
-    justify-content: flex-start;
-    justify-items: flex-start;
-    padding: 0 var(--page-padding);
+    padding: 0;
     margin-right: auto;
 
     nav-link {
         flex: 0 1 auto;
         width: auto;
+
+        .listItem__content {
+            font-weight: 700;
+        }
     }
+}
+
+/** Side Nav */
+
+.arpaPage__headerBottom {
+    width: 100%;
 }
 
 .arpaPage__secondaryNav {
@@ -146,17 +164,7 @@
     margin-right: auto;
 }
 
-.arpaPage__bodyLayout:has(.arpaPage__rightColumn) {
-    .arpaPage__bodyContent {
-        margin-right: 0;
-    }
-}
-
-.arpaPage__bodyLayout:has(.arpaPage__rightColumn):not(:has(.arpaPage__leftColumn)) {
-    .arpaPage__bodyContent {
-        margin-left: 0;
-    }
-}
+/** Columns */
 
 .arpaPage__leftColumn,
 .arpaPage__rightColumn,
@@ -186,20 +194,55 @@
     max-width: var(--max-column-width);
 }
 
+/** Left Column */
 .arpaPage__leftColumn {
     margin-left: auto;
 }
 
-.arpaPage__rightColumn {
-    margin-right: auto;
+.arpaPage__bodyContent .arpaPage__leftColumn {
+    max-width: 100%;
 }
 
+/** Right Column */
+.arpaPage__rightColumn {
+    margin-right: auto;
+
+    .arpaPage__leftColumn {
+        padding: 0;
+    }
+}
+
+.arpaPage__bodyLayout:has(.arpaPage__rightColumn) {
+    .arpaPage__bodyContent {
+        margin-right: 0;
+    }
+}
+
+/* - One Column - */
+.arpaPage__bodyLayout:not(:has(.arpaPage__rightColumn, .arpaPage__leftColumn)) {
+    --max-content-width: 60rem;
+
+    .arpaPage__bodyContent {
+        margin-right: auto;
+        margin-left: auto;
+    }
+}
+
+/* Two Column - Right layout */
+.arpaPage__bodyLayout:has(.arpaPage__rightColumn):not(:has(.arpaPage__leftColumn)) {
+    .arpaPage__bodyContent {
+        margin-left: auto;
+    }
+}
+
+/* - Three Column layout - */
 .arpaPage__bodyLayout:has(.arpaPage__leftColumn):has(.arpaPage__rightColumn) {
     .arpaPage__bodyContent {
         margin-left: 0;
     }
 }
 
+/* - Body Layout - */
 .arpaPage__contentHeader {
     padding: 0 var(--page-content-padding);
 }
@@ -214,12 +257,15 @@
     font-weight: 700;
 }
 
+/** Footer */
+
 .arpaPage__footer {
     display: flex;
     flex-direction: column;
     gap: 1rem;
     width: 100%;
     padding: 2rem 1rem;
+    margin-top: 4rem;
     background: var(--grey-50);
 }
 
@@ -227,13 +273,35 @@
     display: flex;
     gap: 1rem;
 
-    nav-link {
+    .navLink {
         flex: 0 1 auto;
         width: auto;
     }
 }
 
-@container page-layout (width <= 800px) {
+@media (width <= 480px) {
+    .arpaPage.arpaPage {
+        --page-content-padding: 0;
+        --page-content-gap: 0.75rem;
+        --page-header-height: 4rem;
+    }
+
+    .arpaPage__header {
+        padding: var(--page-content-gap);
+    }
+}
+
+@media (width <= 550px) {
+    .arpaPage__bodyLayout:has(.arpaPage__leftColumn):not(:has(.arpaPage__rightColumn)) {
+        flex-direction: column;
+    }
+
+    .arpaPage {
+        --page-header-height: 4rem;
+    }
+}
+
+@media (width <= 700px) {
     .arpaPage__bodyContent,
     .arpaPage__content,
     .arpaPage__leftColumn,
@@ -242,7 +310,14 @@
         max-width: 100%;
     }
 
-    .arpaPage__bodyLayout:has(.arpaPage__leftColumn):has(.arpaPage__rightColumn) {
+    side-nav {
+        position: fixed;
+        top: var(--page-header-height);
+        bottom: 0;
+    }
+
+    .arpaPage__bodyLayout:has(.arpaPage__rightColumn),
+    .arpaPage__bodyLayout:has(.arpaPage__leftColumn) {
         flex-direction: column;
 
         .arpaPage__bodyContent {
@@ -251,25 +326,14 @@
     }
 }
 
-@container page-layout (width <= 550px) {
-    .arpaPage__bodyLayout:has(.arpaPage__leftColumn):not(:has(.arpaPage__rightColumn)) {
-        flex-direction: column;
-    }
-}
-
-@container page-layout (width > 2200px) {
-    .arpaPage__bodyLayout {
-        padding-top: 3rem;
-    }
-}
-
-@media (width <= 480px) {
+@media (width <= 900px) {
     .arpaPage {
-        --page-content-padding: 0;
-        --page-content-gap: 0.75rem;
+        --page-header-height: 6rem;
     }
+}
 
-    .arpaPage__header {
-        padding: 0;
+@media (width > 1800px) {
+    .arpaPage__bodyLayout {
+        padding-top: 5%;
     }
 }
