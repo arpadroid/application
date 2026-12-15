@@ -96,24 +96,26 @@ class Page extends ArpaElement {
                             <arpa-node name="bodyContent" tag="main" role="main">
                                 <arpa-portal name="left-column-narrow" max-width="1536"></arpa-portal>
 
-                                <arpa-node name="contentHeader">
-                                    <arpa-node name="titleWrapper">
-                                        <arpa-node name="titleIcon" tag="arpa-icon"></arpa-node>
-                                        <arpa-node name="pageTitle" tag="h1"></arpa-node>
-                                        <arpa-node name="titleRhsIcon" tag="arpa-icon"></arpa-node>
+                                <arpa-node name="bodyWrapper">
+                                    <arpa-node name="contentHeader">
+                                        <arpa-node name="titleWrapper">
+                                            <arpa-node name="titleIcon" tag="arpa-icon"></arpa-node>
+                                            <arpa-node name="pageTitle" tag="h1"></arpa-node>
+                                            <arpa-node name="titleRhsIcon" tag="arpa-icon"></arpa-node>
+                                        </arpa-node>
                                     </arpa-node>
-                                </arpa-node>
 
-                                <arpa-node
-                                    name="content"
-                                    tag="section"
-                                    class="pageContent__body"
-                                    zone="content-body"
-                                    is-content
-                                >
-                                </arpa-node>
+                                    <arpa-node
+                                        name="content"
+                                        tag="section"
+                                        class="pageContent__body"
+                                        zone="content-body"
+                                        is-content
+                                    >
+                                    </arpa-node>
 
-                                <arpa-node name="contentFooter"></arpa-node>
+                                    <arpa-node name="contentFooter"></arpa-node>
+                                </arpa-node>
                             </arpa-node>
 
                             <arpa-node name="rightColumn" tag="aside"></arpa-node>

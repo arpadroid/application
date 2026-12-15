@@ -5,21 +5,21 @@
     --page-header-height: 4rem;
 
     /* Page Vars */
-    --page-content-padding: 1rem;
+    --page-content-padding: 1.25rem;
     --page-min-column-width: 15.5rem;
     --page-padding: 1rem;
     --page-content-gap: 1.5rem;
     --page-control-gap: 0.5rem;
     --page-content-font-size: clamp(1rem, 1.2vw, 1.2rem);
     --page-content-line-height: clamp(1.2, 1.75, 2);
-    --page-title-size: clamp(1.4rem, 2vw, 1.75rem);
+    --page-title-size: clamp(1.4rem, 2vw, 1.5rem);
     --page-max-width: 100%;
     --max-content-width: 45rem;
     --max-column-width: 30rem;
 
     display: flex;
     flex-direction: row;
-    height: 100dvh;
+    min-height: 100dvh;
 
     side-nav {
         top: var(--page-header-height);
@@ -49,8 +49,8 @@
     padding: 0;
     padding: var(--page-header-v-padding) var(--page-header-h-padding);
     anchor-name: --site-header;
-    background: var(--grey-30);
-    box-shadow: 0 1rem 1.125rem 0 #00000010;
+    background: var(--color-background);
+    border-bottom: 1px solid #00000010;
 }
 
 .arpaPage__logo {
@@ -94,10 +94,6 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     nav-link {
         flex: 0 1 auto;
         width: auto;
-
-        .listItem__content {
-            font-weight: 700;
-        }
     }
 }
 
@@ -128,7 +124,6 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     display: flex;
     flex-wrap: nowrap;
     width: 100%;
-    background: linear-gradient(to bottom, #fff 0%, #fafafa 45%, #f4f4f5 100%);
     background-attachment: fixed;
 }
 
@@ -136,7 +131,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     display: flex;
     flex: 1 1 auto;
     flex-direction: row;
-    padding: 1rem var(--page-padding);
+    padding: 2rem;
 }
 
 .arpaPage__bodyLayout {
@@ -160,11 +155,22 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     flex-direction: column;
     gap: var(--page-content-gap);
     max-width: var(--max-content-width);
-    padding: var(--page-content-padding) 0;
     margin-right: auto;
 }
 
 /** Columns */
+
+.arpaPage__leftColumn,
+.arpaPage__rightColumn,
+.arpaPage__bodyWrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--page-content-gap);
+}
+
+.arpaPage__bodyWrapper {
+    padding: var(--page-content-padding) 0;
+}
 
 .arpaPage__leftColumn,
 .arpaPage__rightColumn,
@@ -184,6 +190,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
 
     img {
         max-width: 100%;
+        border-radius: 0.25rem;
     }
 }
 
@@ -194,7 +201,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     max-width: var(--max-column-width);
 }
 
-/** Left Column */
+/* - Left Column - */
 .arpaPage__leftColumn {
     margin-left: auto;
 }
@@ -203,7 +210,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     max-width: 100%;
 }
 
-/** Right Column */
+/* - Right Column - */
 .arpaPage__rightColumn {
     margin-right: auto;
 
@@ -225,6 +232,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     .arpaPage__bodyContent {
         margin-right: auto;
         margin-left: auto;
+        border-radius: 0.25rem;
     }
 }
 
@@ -266,7 +274,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     width: 100%;
     padding: 2rem 1rem;
     margin-top: 4rem;
-    background: var(--grey-50);
+    background: var(--color-background);
 }
 
 .arpaPage__footerNav {
@@ -279,7 +287,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     }
 }
 
-@media (width <= 480px) {
+@media (width < 480px) {
     .arpaPage.arpaPage {
         --page-content-padding: 0;
         --page-content-gap: 0.75rem;
@@ -302,7 +310,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
 }
 
 @media (width <= 700px) {
-    .arpaPage__bodyContent,
+    .arpaPage__bodyContent__wrapper,
     .arpaPage__content,
     .arpaPage__leftColumn,
     .arpaPage__rightColumn {
@@ -326,14 +334,8 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     }
 }
 
-@media (width <= 900px) {
+@media (width < 900px) {
     .arpaPage {
         --page-header-height: 6rem;
-    }
-}
-
-@media (width > 1800px) {
-    .arpaPage__bodyLayout {
-        padding-top: 5%;
     }
 }

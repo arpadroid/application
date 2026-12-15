@@ -17,144 +17,144 @@ export const $secondaryNav = html`
 `;
 
 export const $lhsNav = html`
-    <template template-type="nav-link" icon-right="link"></template>
-    <nav-link link="/dashboard" icon="dashboard" icon-right="link">Dashboard</nav-link>
+    <template template-type="nav-link" icon="link"></template>
+    <nav-link link="/dashboard" icon="dashboard" icon="link">Dashboard</nav-link>
     <side-nav-button icon="art_track">
         Inventory
         <arpa-zone name="nav">
-            <nav-link link="/all-works" icon-right="brush">All Works</nav-link>
-            <nav-link link="/editions" icon-right="book">Editions</nav-link>
-            <nav-link link="/consignments" icon-right="inventory">Consignments</nav-link>
-            <nav-link link="/archive" icon-right="archive">Archive</nav-link>
+            <nav-link link="/all-works" icon="brush">All Works</nav-link>
+            <nav-link link="/editions" icon="book">Editions</nav-link>
+            <nav-link link="/consignments" icon="inventory">Consignments</nav-link>
+            <nav-link link="/archive" icon="archive">Archive</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="people">
         Artists
         <arpa-zone name="nav">
-            <nav-link link="/artists" icon-right="people">All</nav-link>
-            <nav-link link="/artists/new" icon-right="add">New</nav-link>
-            <nav-link link="/artists/active" icon-right="account_circle">Active</nav-link>
-            <nav-link link="/artists/disabled" icon-right="account_circle_off">Disabled</nav-link>
+            <nav-link link="/artists" icon="people">All</nav-link>
+            <nav-link link="/artists/new" icon="add">New</nav-link>
+            <nav-link link="/artists/active" icon="account_circle">Active</nav-link>
+            <nav-link link="/artists/disabled" icon="account_circle_off">Disabled</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="event">
         Exhibitions
         <arpa-zone name="nav">
-            <nav-link link="/exhibitions" icon-right="event">All</nav-link>
-            <nav-link link="/exhibitions/new" icon-right="add">New</nav-link>
-            <nav-link link="/exhibitions/active" icon-right="check_circle">Active</nav-link>
-            <nav-link link="/exhibitions/disabled" icon-right="cancel">Disabled</nav-link>
+            <nav-link link="/exhibitions" icon="event">All</nav-link>
+            <nav-link link="/exhibitions/new" icon="add">New</nav-link>
+            <nav-link link="/exhibitions/active" icon="check_circle">Active</nav-link>
+            <nav-link link="/exhibitions/disabled" icon="cancel">Disabled</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="contact_mail">
         Contacts
         <arpa-zone name="nav">
-            <nav-link link="/contacts" icon-right="contact_mail">All</nav-link>
-            <nav-link link="/contacts/new" icon-right="add">New</nav-link>
-            <nav-link link="/contacts/active" icon-right="check_circle">Active</nav-link>
-            <nav-link link="/contacts/archived" icon-right="cancel">Archived</nav-link>
+            <nav-link link="/contacts" icon="contact_mail">All</nav-link>
+            <nav-link link="/contacts/new" icon="add">New</nav-link>
+            <nav-link link="/contacts/active" icon="check_circle">Active</nav-link>
+            <nav-link link="/contacts/archived" icon="cancel">Archived</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="category">
         Categories
         <arpa-zone name="nav">
-            <nav-link link="/categories" icon-right="category">All</nav-link>
-            <nav-link link="/categories/new" icon-right="add">New</nav-link>
-            <nav-link link="/categories/active" icon-right="check_circle">Active</nav-link>
-            <nav-link link="/categories/archived" icon-right="cancel">Archived</nav-link>
+            <nav-link link="/categories" icon="category">All</nav-link>
+            <nav-link link="/categories/new" icon="add">New</nav-link>
+            <nav-link link="/categories/active" icon="check_circle">Active</nav-link>
+            <nav-link link="/categories/archived" icon="cancel">Archived</nav-link>
         </arpa-zone>
     </side-nav-button>
 
     <side-nav-button icon="sell">
         Sales
         <arpa-zone name="nav">
-            <nav-link link="/sales" icon-right="sell">All Sales</nav-link>
-            <nav-link link="/sales/new" icon-right="add">New</nav-link>
-            <nav-link link="/sales/active" icon-right="check_circle">Active</nav-link>
-            <nav-link link="/sales/archived" icon-right="cancel">Archived</nav-link>
+            <nav-link link="/sales" icon="sell">All Sales</nav-link>
+            <nav-link link="/sales/new" icon="add">New</nav-link>
+            <nav-link link="/sales/active" icon="check_circle">Active</nav-link>
+            <nav-link link="/sales/archived" icon="cancel">Archived</nav-link>
         </arpa-zone>
     </side-nav-button>
 
     <side-nav-button icon="settings">
         Admin
         <arpa-zone name="nav">
-            <nav-link link="/admin" icon-right="settings">All Settings</nav-link>
-            <nav-link link="/admin/users" icon-right="people">Users</nav-link>
-            <nav-link link="/admin/roles" icon-right="security">Roles</nav-link>
+            <nav-link link="/admin" icon="settings">All Settings</nav-link>
+            <nav-link link="/admin/users" icon="people">Users</nav-link>
+            <nav-link link="/admin/roles" icon="security">Roles</nav-link>
         </arpa-zone>
     </side-nav-button>
 `;
 
 export const $rhsNav = html`
-    <template template-type="nav-link" icon-right="chevron_right"></template>
-    <nav-link link="/cms/overview" icon-right="dashboard" icon="space_dashboard">CMS Overview</nav-link>
+    <template template-type="nav-link" icon="chevron_right"></template>
+    <nav-link link="/cms/overview" icon="dashboard" icon="space_dashboard">CMS Overview</nav-link>
     <side-nav-button icon="article">
         Content
         <arpa-zone name="nav">
-            <nav-link link="/cms/content/all" icon-right="view_list">All Content</nav-link>
-            <nav-link link="/cms/content/create" icon-right="add_circle">Create Content</nav-link>
-            <nav-link link="/cms/content/drafts" icon-right="edit_note">Drafts</nav-link>
-            <nav-link link="/cms/content/scheduled" icon-right="schedule">Scheduled</nav-link>
-            <nav-link link="/cms/content/archive" icon-right="archive">Archive</nav-link>
+            <nav-link link="/cms/content/all" icon="view_list">All Content</nav-link>
+            <nav-link link="/cms/content/create" icon="add_circle">Create Content</nav-link>
+            <nav-link link="/cms/content/drafts" icon="edit_note">Drafts</nav-link>
+            <nav-link link="/cms/content/scheduled" icon="schedule">Scheduled</nav-link>
+            <nav-link link="/cms/content/archive" icon="archive">Archive</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="account_tree">
         Content Models
         <arpa-zone name="nav">
-            <nav-link link="/cms/models/collections" icon-right="dataset">Collections</nav-link>
-            <nav-link link="/cms/models/components" icon-right="widgets">Components</nav-link>
-            <nav-link link="/cms/models/taxonomies" icon-right="sell">Taxonomies</nav-link>
-            <nav-link link="/cms/models/fields" icon-right="tune">Custom Fields</nav-link>
+            <nav-link link="/cms/models/collections" icon="dataset">Collections</nav-link>
+            <nav-link link="/cms/models/components" icon="widgets">Components</nav-link>
+            <nav-link link="/cms/models/taxonomies" icon="sell">Taxonomies</nav-link>
+            <nav-link link="/cms/models/fields" icon="tune">Custom Fields</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="perm_media">
         Media Library
         <arpa-zone name="nav">
-            <nav-link link="/cms/media/assets" icon-right="image">All Assets</nav-link>
-            <nav-link link="/cms/media/upload" icon-right="upload">Upload</nav-link>
-            <nav-link link="/cms/media/collections" icon-right="folder">Collections</nav-link>
-            <nav-link link="/cms/media/transforms" icon-right="crop">Image Transforms</nav-link>
+            <nav-link link="/cms/media/assets" icon="image">All Assets</nav-link>
+            <nav-link link="/cms/media/upload" icon="upload">Upload</nav-link>
+            <nav-link link="/cms/media/collections" icon="folder">Collections</nav-link>
+            <nav-link link="/cms/media/transforms" icon="crop">Image Transforms</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="published_with_changes">
         Publishing
         <arpa-zone name="nav">
-            <nav-link link="/cms/publishing/review" icon-right="fact_check">Review Queue</nav-link>
-            <nav-link link="/cms/publishing/releases" icon-right="rocket_launch">Releases</nav-link>
-            <nav-link link="/cms/publishing/workflows" icon-right="schema">Workflows</nav-link>
-            <nav-link link="/cms/publishing/history" icon-right="history">History</nav-link>
+            <nav-link link="/cms/publishing/review" icon="fact_check">Review Queue</nav-link>
+            <nav-link link="/cms/publishing/releases" icon="rocket_launch">Releases</nav-link>
+            <nav-link link="/cms/publishing/workflows" icon="schema">Workflows</nav-link>
+            <nav-link link="/cms/publishing/history" icon="history">History</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="language">
         Localization
         <arpa-zone name="nav">
-            <nav-link link="/cms/locales" icon-right="translate">Locales</nav-link>
-            <nav-link link="/cms/translations" icon-right="spellcheck">Translations</nav-link>
-            <nav-link link="/cms/localization-rules" icon-right="rule">Fallback Rules</nav-link>
+            <nav-link link="/cms/locales" icon="translate">Locales</nav-link>
+            <nav-link link="/cms/translations" icon="spellcheck">Translations</nav-link>
+            <nav-link link="/cms/localization-rules" icon="rule">Fallback Rules</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="insights">
         Insights
         <arpa-zone name="nav">
-            <nav-link link="/cms/analytics/content" icon-right="bar_chart">Content Performance</nav-link>
-            <nav-link link="/cms/analytics/search" icon-right="manage_search">Search Analytics</nav-link>
-            <nav-link link="/cms/analytics/audit" icon-right="receipt_long">Audit Log</nav-link>
+            <nav-link link="/cms/analytics/content" icon="bar_chart">Content Performance</nav-link>
+            <nav-link link="/cms/analytics/search" icon="manage_search">Search Analytics</nav-link>
+            <nav-link link="/cms/analytics/audit" icon="receipt_long">Audit Log</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="extension">
         Integrations
         <arpa-zone name="nav">
-            <nav-link link="/cms/integrations/webhooks" icon-right="webhook">Webhooks</nav-link>
-            <nav-link link="/cms/integrations/api-keys" icon-right="vpn_key">API Keys</nav-link>
-            <nav-link link="/cms/integrations/providers" icon-right="hub">Providers</nav-link>
+            <nav-link link="/cms/integrations/webhooks" icon="webhook">Webhooks</nav-link>
+            <nav-link link="/cms/integrations/api-keys" icon="vpn_key">API Keys</nav-link>
+            <nav-link link="/cms/integrations/providers" icon="hub">Providers</nav-link>
         </arpa-zone>
     </side-nav-button>
     <side-nav-button icon="admin_panel_settings">
         Governance
         <arpa-zone name="nav">
-            <nav-link link="/cms/users" icon-right="group">Users &amp; Teams</nav-link>
-            <nav-link link="/cms/roles" icon-right="security">Roles &amp; Permissions</nav-link>
-            <nav-link link="/cms/settings" icon-right="settings">Workspace Settings</nav-link>
+            <nav-link link="/cms/users" icon="group">Users &amp; Teams</nav-link>
+            <nav-link link="/cms/roles" icon="security">Roles &amp; Permissions</nav-link>
+            <nav-link link="/cms/settings" icon="settings">Workspace Settings</nav-link>
         </arpa-zone>
     </side-nav-button>
 `;
