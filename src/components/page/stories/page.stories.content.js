@@ -1,6 +1,5 @@
 const html = String.raw;
 export const $primaryNav = html`
-    <nav-link link="/home">Home</nav-link>
     <nav-link link="/about"> About </nav-link>
     <nav-link link="/services">Services</nav-link>
     <nav-link link="/blog">Blog</nav-link>
@@ -18,7 +17,7 @@ export const $secondaryNav = html`
 
 export const $lhsNav = html`
     <template template-type="nav-link" icon="link"></template>
-    <nav-link link="/dashboard" icon="dashboard" icon="link">Dashboard</nav-link>
+    <nav-link link="/dashboard" icon="dashboard">Dashboard</nav-link>
     <side-nav-button icon="art_track">
         Inventory
         <arpa-zone name="nav">
@@ -87,7 +86,7 @@ export const $lhsNav = html`
 
 export const $rhsNav = html`
     <template template-type="nav-link" icon="chevron_right"></template>
-    <nav-link link="/cms/overview" icon="dashboard" icon="space_dashboard">CMS Overview</nav-link>
+    <nav-link link="/cms/overview" icon="space_dashboard">CMS Overview</nav-link>
     <side-nav-button icon="article">
         Content
         <arpa-zone name="nav">
@@ -287,6 +286,38 @@ export const $noConflictInOuterSpace = html`
         Cape Canaveral as tall as a 48 story structure, as wide as a city block, and as long as two lengths of
         this field.
     </p>
+`;
+
+export const $boomerangNebula = html`
+    <p>
+        <arpa-image
+            inline
+            size="400"
+            src="https://upload.wikimedia.org/wikipedia/commons/b/b2/Boomerang_nebula.jpg?utm_source=en.wikipedia.org&utm_campaign=imageinfo&utm_content=original"
+            alt="Boomerang Nebula"
+        ></arpa-image>
+
+        About 5,000 light-years away in Centaurus, is the
+        <strong>coldest known place in the universe</strong>, reaching roughly half a degree above absolute
+        zero.
+        <a href="https://www.youtube.com/watch?v=VVVxgDPl0vc&t=128" target="_blank" rel="noreferrer">[1]</a>
+
+        Even empty space is usually warmer than that, remaining a couple of degrees above absolute zero due to
+        leftover radiation from the Big Bang. Here is why the nebula gets so absurdly chilly:
+        <br /><br />
+        <strong>A giant cosmic blow-dryer:</strong> A dying star at its center blasts gas outward at over
+        500,000 km/h. That rapid expansion cools the gas, following the same basic physics as blowing on hot
+        soup, only on a nebular scale. <br /><br />
+        <strong>Rare to spot, maybe not unique:</strong> Astronomers have not yet caught an exact twin in
+        action, though similar freeze-outs could exist elsewhere.
+    </p>
+
+    <p><strong>Choose a direction for another rare fact:</strong></p>
+    <ul>
+        <li>Extreme physics, such as neutron stars or black holes</li>
+        <li>Weird chemistry, such as raspberry-scented gas clouds</li>
+        <li>Solar system oddities, such as ringed asteroids or quasi-satellites</li>
+    </ul>
 `;
 
 export const $footerContent = html`

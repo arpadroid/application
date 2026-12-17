@@ -4,8 +4,9 @@
         "rootDir": "./src",
         "outDir": "./.tmp/.types",
         "skipLibCheck": false,
+        "declarationMap": true,
         "moduleResolution": "bundler",
-        "preserveSymlinks": true
+        "preserveSymlinks": false
     },
     "include": ["src/**/*", ".storybook"],
     "exclude": ["node_modules", "dist", ".tmp"]

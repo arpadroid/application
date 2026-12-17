@@ -51,7 +51,12 @@ class Page extends ArpaElement {
                     <arpa-portal name="primary-nav-mobile" min-width="900"> </arpa-portal>
 
                     <arpa-node name="headerRhs">
-                        <arpa-node name="secondaryNav" tag="icon-menu" id="secondary-nav">
+                        <arpa-node
+                            name="secondaryNav"
+                            tag="icon-menu"
+                            id="secondary-nav"
+                            zone-target=".iconMenu__navigation"
+                        >
                             <!--  Primary Nav is part of secondary nav on mobile-->
                             <arpa-zone name="nav">
                                 <arpa-portal
@@ -129,8 +134,13 @@ class Page extends ArpaElement {
                     </arpa-node>
                 </arpa-node>
 
-                <arpa-node name="rhsNav" tag="side-nav" id="rhs-nav" class="sideNav--right" icon="settings">
-                </arpa-node>
+                <arpa-node
+                    name="rhsNav"
+                    tag="side-nav"
+                    id="rhs-nav"
+                    class="sideNav--right"
+                    icon="settings"
+                ></arpa-node>
             </arpa-node>
         `;
     }

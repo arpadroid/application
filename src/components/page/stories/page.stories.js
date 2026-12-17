@@ -1,6 +1,6 @@
 /**
- * @typedef {import('./page.js').default} Page
- * @typedef {import('./page.types.js').PageConfigType} PageConfigType
+ * @typedef {import('../page.js').default} Page
+ * @typedef {import('../page.types.js').PageConfigType} PageConfigType
  * @typedef {import('@storybook/web-components-vite').Meta<PageConfigType>} Meta
  * @typedef {import('@storybook/web-components-vite').StoryObj<PageConfigType>} Story
  */
