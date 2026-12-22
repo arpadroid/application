@@ -141,7 +141,6 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     display: flex;
     flex: 1 1 auto;
     flex-direction: row;
-    padding: 2rem;
 }
 
 .arpaPage__bodyLayout {
@@ -288,7 +287,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
     gap: 1rem;
     width: 100%;
     max-width: var(--max-content-width);
-    padding: 2rem 1rem 0;
+    padding: 2rem 1rem;
     margin: 0 auto;
     margin-top: auto;
     background: var(--color-background);
@@ -305,7 +304,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
 }
 
 @media (width < 900px) {
-    .arpaPage__body {
+    .pageLayout__page {
         padding: 0.5rem 1rem;
     }
 
@@ -336,7 +335,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
         padding-bottom: 0;
     }
 
-    .arpaPage__body {
+    .pageLayout__page {
         padding: 0.5rem 1rem;
     }
 
@@ -368,7 +367,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .arpaPage__primaryNav {
         padding: 0.5rem;
     }
 
-    .arpaPage__body {
+    .pageLayout__page {
         padding-right: 1.5rem;
         padding-left: 1.5rem;
     }

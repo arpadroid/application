@@ -6,8 +6,6 @@
 import { ArpaElement } from '@arpadroid/ui';
 import { defineCustomElement } from '@arpadroid/tools';
 
-const html = String.raw;
-
 class AppShell extends ArpaElement {
     /** @type {AppShellConfigType} */
     _config = this._config;

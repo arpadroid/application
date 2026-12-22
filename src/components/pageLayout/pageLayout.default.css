@@ -1,0 +1,17 @@
+.pageLayout {
+    display: flex;
+}
+
+.pageLayout__page {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+
+    padding: 2rem 1rem 0;
+    margin: 0 auto;
+
+    &:not(:has(.arpaPage)) {
+        max-width: var(--max-content-width);
+    }
+}
