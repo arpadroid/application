@@ -31,9 +31,7 @@ export function renderPage(args) {
     return html`
         <arpa-page ${$attr(args)}>
             <arpa-zone name="primaryNav"> ${$primaryNav} </arpa-zone>
-            <arpa-zone name="secondaryNav" icon="person">
-                <arpa-zone name="nav">${$secondaryNav}</arpa-zone>
-            </arpa-zone>
+            <arpa-zone name="secondaryNav" icon="person"> ${$secondaryNav} </arpa-zone>
             <arpa-zone name="lhsNav">
                 <arpa-zone name="links"> ${$lhsNav}</arpa-zone>
             </arpa-zone>

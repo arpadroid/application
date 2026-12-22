@@ -13,12 +13,11 @@ import { $boomerangNebula, $paleBlueDot } from '../page/stories/page.stories.con
 import { NEBULA_ROUTE, PBD_ROUTE } from '../page/stories/testPage.js';
 
 const html = String.raw;
-const HOME_PATH = window.location.href;
 
 /** @param {HTMLElement} canvasElement */
 const playSetup = async canvasElement => {
     const router = /** @type {Router} */ (getService('router'));
-    router.setContainer(canvasElement);
+    return { router };
 };
 
 /** @type {Meta} */
@@ -29,13 +28,15 @@ const AppRoutesStory = {
     parameters: {
         layout: 'fullscreen'
     },
-    play: ({ canvasElement }) => playSetup(canvasElement),
+    play: async ({ canvasElement }) => {
+        await playSetup(canvasElement);
+    },
     render: () => {
         clearServices();
         setService('router', new Router({ hasDatabaseRoutes: false }));
         setService('apiService', APIService);
         return html`
-            <app-routes>
+            <app-routes route="${PBD_ROUTE}">
                 <template>
                     <test-page
                         path="${NEBULA_ROUTE}"
@@ -63,18 +64,25 @@ export const Test = {
         ...testParams
     },
     play: async ({ canvasElement, step, canvas }) => {
-        const router = /** @type {Router} */ (getService('router'));
-        router.setContainer(canvasElement);
+        const { router } = await playSetup(canvasElement);
+        const DELAY = 70;
 
         /** @type {RouteType | undefined} */
+        await step('Renders the app shell and registers routes', async () => {
+            await waitFor(() => {
+                expect(canvasElement.querySelector('app-shell')).toBeInTheDocument();
+                expect(router.routeExists(NEBULA_ROUTE)).toBe(true);
+                expect(router.routeExists(PBD_ROUTE)).toBe(true);
+            });
+        });
+
         const homeRoute = router._findRoute(PBD_ROUTE);
-        const DELAY = 50;
 
         await step('Renders the home page', async () => {
-            expect(router.routeExists(NEBULA_ROUTE)).toBe(true);
-            expect(router.routeExists(PBD_ROUTE)).toBe(true);
-            expect(canvasElement.querySelectorAll(':scope > test-page')).toHaveLength(1);
-            expect(homeRoute?.element).toBeInTheDocument();
+            await waitFor(() => {
+                expect(canvasElement.querySelectorAll('test-page')).toHaveLength(1);
+                expect(homeRoute?.element).toBeInTheDocument();
+            });
         });
 
         await step('Opens the nav menu', async () => {
@@ -96,6 +104,12 @@ export const Test = {
             expect(pageElement).toBeVisible();
             await waitFor(() => {
                 expect(canvas.getByText('Boomerang Nebula')).toBeInTheDocument();
+                expect(
+                    canvasElement.querySelectorAll('#secondary-nav .iconMenu__navigation > nav-link')
+                ).toHaveLength(2);
+                expect(canvasElement.querySelectorAll('#primary-nav')).toHaveLength(1);
+                expect(canvasElement.querySelectorAll('#secondary-nav')).toHaveLength(1);
+                expect(canvasElement.querySelectorAll('#rhs-nav side-nav-button')).toHaveLength(7);
             });
         });
 
@@ -134,7 +148,7 @@ export const TestPage = {
     render: () =>
         html`<app-routes>
             <template>
-                <test-page path="${HOME_PATH}">${$boomerangNebula}</test-page>
+                <test-page path="${PBD_ROUTE}">${$boomerangNebula}</test-page>
             </template>
         </app-routes>`
 };

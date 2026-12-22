@@ -3,10 +3,12 @@
  * @typedef {import('@arpadroid/services').RouteTypeType} RouteTypeType
  * @typedef {import('./appRoutes.types').AppRoutesConfigType} AppRoutesConfigType
  * @typedef {import('../page/page').default} Page
+ * @typedef {import('@arpadroid/services').PageType} PageType
  */
 import { getService } from '@arpadroid/context';
 import { ArpaElement } from '@arpadroid/ui';
 import { defineCustomElement } from '@arpadroid/tools';
+import AppShell from '../appShell/appShell.js';
 
 class AppRoutes extends ArpaElement {
     /** @type {AppRoutesConfigType} */
@@ -18,12 +20,12 @@ class AppRoutes extends ArpaElement {
         const config = {
             className: 'appRoutes',
             handleContent: false,
-            renderOnConnected: true
+            shellContainer: this.parentElement || document.body
         };
-        return super.getDefaultConfig(config);
+        return /** @type {AppRoutesConfigType} */ (super.getDefaultConfig(config));
     }
 
-    $initialize() {
+    async $initialize() {
         if (!this.router) {
             this.router = /** @type {Router} */ (getService('router'));
         }
@@ -37,10 +39,34 @@ class AppRoutes extends ArpaElement {
         if (!this.template) {
             throw new Error('<app-routes> requires a template.');
         }
-        this.remove();
+        await this.renderShell();
         this.registerRoutes();
-        this.router.renderRoute();
+        this.router?.renderRoute();
+        const route = this.getProp('route');
+        route && (await this.router.go(route));
+        this.remove();
         return true;
+    }
+
+    /** @param {HTMLElement} container */
+    setShellContainer(container) {
+        this._config.shellContainer = container;
+    }
+
+    async renderShell() {
+        this.shell = /** @type {AppShell} */ (document.querySelector('app-shell'));
+        if (this.shell instanceof HTMLElement) {
+            return this.shell;
+        }
+        this.shell = new AppShell({});
+        let shellContainer = this.getProp('shellContainer');
+        if (typeof shellContainer === 'string') {
+            const el = document.querySelector(shellContainer);
+            if (el) shellContainer = el;
+        }
+        shellContainer?.appendChild?.(this.shell);
+        this.router?.setContainer(this.shell);
+        await this.shell.promise;
     }
 
     registerRoutes() {
@@ -61,7 +87,8 @@ class AppRoutes extends ArpaElement {
         const type = /** @type {RouteTypeType} */ (routeType);
         const name = pageElement.getAttribute('name') || undefined;
         if (!this.router?.routeExists(path)) {
-            this.router?.addRoute({ path, type, name, element: pageElement });
+            const element = /** @type {PageType} */ (pageElement);
+            this.router?.addRoute({ path, type, name, element });
         }
     }
 

@@ -8,7 +8,7 @@ import { $footerContent, $footerNav, $lhsNav, $primaryNav } from './page.stories
 const html = String.raw;
 
 export const NEBULA_ROUTE = editURL(window.location.href, {
-    path: 'boomerang-nebula'
+    route: 'boomerang-nebula'
 });
 
 export const PBD_ROUTE = editURL(window.location.href);
@@ -29,8 +29,10 @@ class TestPage extends Page {
             ${super.$renderTemplate()}
             <arpa-zone name="primaryNav">${$primaryNav} </arpa-zone>
             <arpa-zone name="secondaryNav" icon="person">
-                <nav-link link="${NEBULA_ROUTE}" icon="rocket_launch">Boomerang Nebula</nav-link>
-                <nav-link link="${PBD_ROUTE}" icon="star">Pale Blue Dot</nav-link>
+                <nav-link param-value="boomerang-nebula" param-name="route" icon="rocket_launch">
+                    Boomerang Nebula
+                </nav-link>
+                <nav-link param-name="route" param-value="" icon="star">Pale Blue Dot</nav-link>
             </arpa-zone>
             <arpa-zone name="rhsNav">
                 <arpa-zone name="links">${$lhsNav}</arpa-zone>
