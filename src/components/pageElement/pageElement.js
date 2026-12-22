@@ -1,5 +1,6 @@
 /**
  * @typedef {import('../page/page.js').default} Page
+ * @typedef {import('../pageLayout/pageLayout.js').default} PageLayout
  */
 import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 
@@ -9,7 +10,12 @@ class PageElement extends ArpaElement {
     }
 
     _initializePage() {
-        this.page = /** @type {Page} */ (getArpaElementMatch(this, el => el.classList?.contains('arpaPage')));
+        this.page = /** @type {Page | PageLayout} */ (
+            getArpaElementMatch(
+                this,
+                el => el.classList?.contains('arpaPage') || el.classList?.contains('pageLayout')
+            )
+        );
         return this.page;
     }
 

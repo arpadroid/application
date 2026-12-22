@@ -16,8 +16,7 @@ class PageLayout extends ArpaElement {
         /** @type {PageLayoutConfigType} */
         const config = {
             id: undefined,
-            className: 'arpaPage',
-            classNames: ['pageLayout'],
+            className: 'pageLayout',
             logoLink: '/',
             logo: 'Page logo',
             mobileNavMax: 700
@@ -96,8 +95,8 @@ class PageLayout extends ArpaElement {
                             id="notifications"
                             must-render
                         ></arpa-node>
-        
-                        <arpa-node name="page" class-name="pageLayout__page" is-content></arpa-node>
+
+                        <arpa-node name="page" is-content></arpa-node>
 
                         <arpa-node name="footer" tag="footer">
                             <arpa-node name="footerNav"></arpa-node>

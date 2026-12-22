@@ -1,5 +1,134 @@
 .pageLayout {
+    /* Header Vars */
+    --layout-header-v-padding: 0.75rem;
+    --layout-header-h-padding: 1.5rem;
+    --layout-header-height: 4rem;
+    --layout-control-gap: 0.5rem;
+
+    /* Layout Vars */
+    --layout-max-width: 100%;
+    --layout-max-content-width: 45rem;
+
     display: flex;
+    flex-direction: row;
+    min-height: 100dvh;
+
+    side-nav {
+        top: var(--layout-header-height);
+    }
+}
+
+.pageLayout__layout {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    width: 100%;
+    max-width: var(--layout-max-width);
+    margin: 0 auto;
+}
+
+.pageLayout__header {
+    position: sticky;
+    top: 0;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    min-width: 100%;
+    height: var(--layout-header-height);
+    min-height: var(--layout-header-height);
+    padding: 0;
+    padding: var(--layout-header-v-padding) var(--layout-header-h-padding);
+    padding-right: 0.75rem;
+    anchor-name: --site-header;
+    background: var(--color-background);
+    border-bottom: 1px solid #00000010;
+}
+
+.pageLayout__logo {
+    margin-right: 1.5rem;
+}
+
+.pageLayout__headerRhs {
+    display: flex;
+    gap: var(--layout-control-gap);
+    align-items: center;
+    margin-left: auto;
+
+    .comboBox {
+        margin-top: 0.25rem;
+        margin-right: 0;
+        position-area: bottom span-left;
+    }
+}
+
+.pageLayout__headerTop {
+    display: flex;
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+    align-items: center;
+    width: 100%;
+}
+
+.pageLayout__headerTop > .pageLayout__primaryNav {
+    top: 0.5rem;
+}
+
+arpa-portal[name='primary-nav-mobile'][min-width='900'] .pageLayout__primaryNav,
+arpa-portal[name='primary-nav-mobile'][min-width='480'] .pageLayout__primaryNav {
+    position: relative;
+    top: 0.25rem;
+    display: flex;
+    flex: 0 1 auto;
+    flex-wrap: wrap;
+    gap: 0 1rem;
+    padding: 0;
+    margin-right: auto;
+    font-family: var(--font-jost);
+    font-weight: 500;
+
+    nav-link {
+        flex: 0 1 auto;
+        width: auto;
+    }
+}
+
+arpa-portal[name='primary-nav-mobile'][min-width='480'] .pageLayout__primaryNav {
+    top: 0;
+}
+
+.pageLayout__headerBottom {
+    width: 100%;
+}
+
+.pageLayout__secondaryNav {
+    width: auto;
+    margin-left: auto;
+}
+
+.pageLayout__bodyFrame {
+    display: flex;
+    flex-flow: column nowrap;
+    align-items: flex-start;
+    width: 100%;
+    container-name: page-layout;
+    container-type: inline-size;
+}
+
+.pageLayout__outerBody {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    width: 100%;
+    background-attachment: fixed;
+}
+
+.pageLayout__body {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: row;
 }
 
 .pageLayout__page {
@@ -7,11 +136,74 @@
     flex-direction: column;
     gap: 1rem;
     width: 100%;
-
     padding: 2rem 1rem 0;
     margin: 0 auto;
 
     &:not(:has(.arpaPage)) {
-        max-width: var(--max-content-width);
+        max-width: var(--layout-max-content-width);
+    }
+}
+
+.pageLayout__footer {
+    bottom: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    width: 100%;
+    max-width: var(--layout-max-content-width);
+    padding: 2rem 1rem;
+    margin: 0 auto;
+    margin-top: auto;
+    background: var(--color-background);
+}
+
+.pageLayout__footerNav {
+    display: flex;
+    gap: 1rem;
+
+    .navLink {
+        flex: 0 1 auto;
+        width: auto;
+    }
+}
+
+@media (width < 900px) {
+    .pageLayout__page {
+        padding: 0.5rem 1rem;
+    }
+
+    .pageLayout {
+        --layout-header-height: 5.5rem;
+    }
+}
+
+@media (width <= 700px) {
+    .pageLayout__header {
+        padding-bottom: 0;
+    }
+
+    .pageLayout__page {
+        padding: 0.5rem 1rem;
+    }
+
+    side-nav {
+        position: fixed;
+        top: var(--layout-header-height);
+        bottom: 0;
+    }
+}
+
+@media (width < 480px) {
+    .pageLayout.pageLayout {
+        --layout-header-height: 3.5rem;
+    }
+
+    .pageLayout__header {
+        padding: 0.5rem;
+    }
+
+    .pageLayout__page {
+        padding-right: 1.5rem;
+        padding-left: 1.5rem;
     }
 }

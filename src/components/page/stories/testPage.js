@@ -29,10 +29,10 @@ class TestPage extends Page {
             ${super.$renderTemplate()}
             <arpa-zone name="primaryNav">${$primaryNav} </arpa-zone>
             <arpa-zone name="secondaryNav" icon="person">
+                <nav-link param-name="route" param-value="" icon="star">Pale Blue Dot</nav-link>
                 <nav-link param-value="boomerang-nebula" param-name="route" icon="rocket_launch">
                     Boomerang Nebula
                 </nav-link>
-                <nav-link param-name="route" param-value="" icon="star">Pale Blue Dot</nav-link>
             </arpa-zone>
             <arpa-zone name="rhsNav">
                 <arpa-zone name="links">${$lhsNav}</arpa-zone>
