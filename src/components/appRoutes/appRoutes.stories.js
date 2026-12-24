@@ -14,8 +14,8 @@ import { NEBULA_ROUTE, PBD_ROUTE } from '../page/stories/testPage.js';
 
 const html = String.raw;
 
-/** @param {HTMLElement} canvasElement */
-const playSetup = async canvasElement => {
+/** @param {HTMLElement} _canvasElement */
+const playSetup = async _canvasElement => {
     const router = /** @type {Router} */ (getService('router'));
     return { router };
 };
@@ -33,7 +33,8 @@ const AppRoutesStory = {
     },
     render: () => {
         clearServices();
-        setService('router', new Router({ hasDatabaseRoutes: false }));
+        const router = /** @type {unknown} */ (new Router({ hasDatabaseRoutes: false }));
+        setService('router', /** @type {import('@arpadroid/context').RouterInterface} */ (router));
         setService('apiService', APIService);
         return html`
             <app-routes route="${PBD_ROUTE}">
