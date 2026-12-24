@@ -3,6 +3,7 @@
     "version": "1.0.0",
     "description": "Contains application services typical of any web based application",
     "exports": {
+        "./arpadroid.config": "./src/arpadroid.config.js",
         ".": {
             "types": "./dist/@types/types.compiled.d.ts",
             "import": "./src/arpadroid-application.js"
@@ -38,19 +39,19 @@
     },
     "homepage": "https://github.com/arpadroid/application#readme",
     "peerDependencies": {
-        "@arpadroid/context": "file:../context",
-        "@arpadroid/i18n": "file:../i18n",
+        "@arpadroid/context": "^0.0.2",
+        "@arpadroid/i18n": "^1.0.6",
+        "@arpadroid/lists": "^0.0.1",
+        "@arpadroid/messages": "^1.0.0",
+        "@arpadroid/resources": "^0.0.2",
+        "@arpadroid/services": "^0.0.1",
+        "@arpadroid/tools": "^0.1.0",
+        "@arpadroid/ui": "^0.0.2",
         "@arpadroid/list-manager": "file:../list-manager",
-        "@arpadroid/lists": "file:../lists",
-        "@arpadroid/messages": "file:../messages",
-        "@arpadroid/module": "file:../module",
-        "@arpadroid/navigation": "file:../navigation",
-        "@arpadroid/resources": "file:../resources",
-        "@arpadroid/services": "file:../services",
-        "@arpadroid/tools": "file:../tools",
-        "@arpadroid/ui": "file:../ui"
+        "@arpadroid/navigation": "file:../navigation"
     },
     "devDependencies": {
+        "@arpadroid/module": "file:../module",
         "@babel/preset-env": "^8.1.5"
     }
 }
