@@ -8,6 +8,8 @@ import { defineCustomElement } from '@arpadroid/tools';
 const html = String.raw;
 
 class PageLayout extends ArpaElement {
+    static tagName = 'page-layout';
+
     /** @type {PageLayoutConfigType} */
     _config = this._config;
 

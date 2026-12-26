@@ -14,7 +14,10 @@ import { NEBULA_ROUTE, PBD_ROUTE } from '../page/stories/testPage.js';
 
 const html = String.raw;
 
-/** @param {HTMLElement} _canvasElement */
+/**
+ * @param {HTMLElement} _canvasElement
+ * @returns {Promise<{router: Router}>}
+ */
 const playSetup = async _canvasElement => {
     const router = /** @type {Router} */ (getService('router'));
     return { router };

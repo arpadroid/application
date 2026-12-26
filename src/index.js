@@ -6,4 +6,3 @@ export { default as PageElement } from './components/pageElement/pageElement.js'
 export { default as PageLayout } from './components/pageLayout/pageLayout.js';
 export { default as PageLogo } from './components/pageLogo/pageLogo.js';
 export { default as PageResource } from './resources/pageResource/pageResource.js';
-export { default as TestPage } from './components/page/stories/testPage.js';

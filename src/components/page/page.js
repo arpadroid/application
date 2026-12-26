@@ -40,7 +40,10 @@ class Page extends ArpaElement {
         const placeholder = document.createElement('div');
         this.before(placeholder);
 
-        this.layout = /** @type {PageLayout} */ (new layoutClass({}));
+        const layoutTag = layoutClass === PageLayout ? 'page-layout' : layoutClass?.tagName;
+        if (!layoutTag) return;
+
+        this.layout = /** @type {PageLayout} */ (document.createElement(layoutTag));
         this.layout.setContent(this);
 
         const layoutZones = this.getLayoutZones(this.layout);
@@ -53,6 +56,7 @@ class Page extends ArpaElement {
 
     /**
      * @param {PageLayout} layout
+     * @returns {Element[]}
      */
     getLayoutZones(layout) {
         const layoutTpl = document.createElement('template');
