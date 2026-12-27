@@ -103,6 +103,77 @@ The page story defines navigation zones and central content around the `arpa-pag
 
 The layout-zone names demonstrated by the package include `primaryNav`, `secondaryNav`, `lhsNav`, `rhsNav`, `content`, `leftColumn`, `rightColumn`, `footerNav`, and `footer`.
 
+## Composing Pages and Layouts
+
+`Page` and `PageLayout` have different responsibilities:
+
+- `PageLayout` provides the shared frame: header, navigation, messages, page container, and footer. Its named nodes include `primaryNav`, `secondaryNav`, `lhsNav`, `rhsNav`, `footerNav`, and `footer`.
+- `Page` provides the content inside that frame. Its named nodes include `content`, `leftColumn`, `rightColumn`, `contentHeader`, `contentFooter`, and `bodyFooter`.
+
+Place an `arpa-zone` inside an `arpa-page` to supply content for a named node. During initialization, the page creates a `page-layout` if it does not already have a matching layout, and passes zones whose names match layout nodes to that layout. The remaining page zones fill the page's own nodes. For example, `primaryNav` belongs to the layout, while `content` and `rightColumn` belong to the page:
+
+```html
+<arpa-page page-title="Observatory">
+    <arpa-zone name="primaryNav">
+        <nav-link param-name="route" param-value="">Home</nav-link>
+    </arpa-zone>
+    <arpa-zone name="content">
+        <p>Recent observations</p>
+    </arpa-zone>
+    <arpa-zone name="rightColumn">
+        <p>Observation notes</p>
+    </arpa-zone>
+</arpa-page>
+```
+
+Add `leftColumn` as well for a three-column page, or omit both column zones for a single content column. The default styles adapt the layout to the available space.
+
+### Extending a Shared Layout
+
+Subclass `PageLayout` to provide shared navigation or footer content, and subclass `Page` to select it with `layoutClass`. Preserve the parent template with `super.$renderTemplate()` and append zones for the nodes you want to populate:
+
+```javascript
+import { Page, PageLayout } from '@arpadroid/application';
+import { defineCustomElement, mergeObjects } from '@arpadroid/tools';
+
+class SiteLayout extends PageLayout {
+    static tagName = 'site-layout';
+
+    $renderTemplate() {
+        return `
+            ${super.$renderTemplate()}
+            <arpa-zone name="primaryNav">
+                <nav-link param-name="route" param-value="">Home</nav-link>
+            </arpa-zone>
+            <arpa-zone name="footer" zone="footer">Observatory</arpa-zone>
+        `;
+    }
+}
+
+defineCustomElement(SiteLayout.tagName, SiteLayout);
+
+class SitePage extends Page {
+    getDefaultConfig() {
+        return mergeObjects(super.getDefaultConfig(), {
+            layoutClass: SiteLayout
+        });
+    }
+}
+
+defineCustomElement('site-page', SitePage);
+```
+
+Use the registered page like any other page, supplying content and optional page-specific zones:
+
+```html
+<site-page page-title="Observatory">
+    <arpa-zone name="content"><p>Recent observations</p></arpa-zone>
+    <arpa-zone name="rightColumn"><p>Observation notes</p></arpa-zone>
+</site-page>
+```
+
+The custom layout's static `tagName` must match its registered custom-element name: `Page` uses it when creating the layout. You can also extend `Page` directly and append zones in its `$renderTemplate()`, as the package's page story does. To change the structure of the frame or page itself, subclasses can override `$renderBlueprint()` and `$renderTemplate()`; retain the named nodes needed by the zones and behavior you want to keep.
+
 ## 🧱 Standalone Page Layout
 
 Use `page-layout` to render the application layout without wrapping page content in `arpa-page`:
