@@ -1,8 +1,8 @@
 /**
  * @typedef {import('@arpadroid/services').Router} Router
  * @typedef {import('@arpadroid/services').RouteTypeType} RouteTypeType
- * @typedef {import('./appRoutes.types').AppRoutesConfigType} AppRoutesConfigType
- * @typedef {import('../page/page').default} Page
+ * @typedef {import('./appRoutes.types.js').AppRoutesConfigType} AppRoutesConfigType
+ * @typedef {import('../page/page.js').default} Page
  * @typedef {import('@arpadroid/services').PageType} PageType
  */
 import { getService } from '@arpadroid/context';

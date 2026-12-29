@@ -1,5 +1,5 @@
 /**
- * @typedef {import('../page/page').default} Page
+ * @typedef {import('../page/page.js').default} Page
  * @typedef {import('@arpadroid/ui').ArpaElementConfigType} AppShellConfigType
  * @typedef {import('@arpadroid/ui').ArpaNodeConfigType} ArpaNodeConfigType
  */

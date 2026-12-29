@@ -1,6 +1,6 @@
 import { ArpaElementConfigType } from '@arpadroid/ui';
 import type { RouteTypeType } from '@arpadroid/services';
-import PageLayout from '../pageLayout/pageLayout';
+import PageLayout from '../pageLayout/pageLayout.js';
 
 export type PageConfigType = ArpaElementConfigType & {
     id?: string;

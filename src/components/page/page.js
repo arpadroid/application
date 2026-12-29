@@ -1,10 +1,10 @@
 /**
- * @typedef {import('./page.types').PageConfigType} PageConfigType
+ * @typedef {import('./page.types.js').PageConfigType} PageConfigType
  * @typedef {import('@arpadroid/navigation').SideNav} SideNav
  */
 import { ArpaElement, getArpaElementMatch } from '@arpadroid/ui';
 import { defineCustomElement } from '@arpadroid/tools';
-import PageLayout from '../pageLayout/pageLayout';
+import PageLayout from '../pageLayout/pageLayout.js';
 
 const html = String.raw;
 class Page extends ArpaElement {

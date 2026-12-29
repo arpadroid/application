@@ -1,5 +1,5 @@
 /**
- * @typedef {import('./pageLayout.types').PageLayoutConfigType} PageLayoutConfigType
+ * @typedef {import('./pageLayout.types.js').PageLayoutConfigType} PageLayoutConfigType
  * @typedef {import('@arpadroid/navigation').SideNav} SideNav
  */
 import { ArpaElement } from '@arpadroid/ui';
