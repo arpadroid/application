@@ -15,6 +15,7 @@
 
     side-nav {
         top: var(--layout-header-height);
+        height: calc(100dvh - var(--layout-header-height));
     }
 }
 
@@ -150,7 +151,7 @@ arpa-portal[name='primary-nav-mobile'][min-width='480'] .pageLayout__primaryNav 
     flex-direction: column;
     gap: 1rem;
     width: 100%;
-    max-width: var(--layout-max-content-width);
+    max-width: 60rem;
     padding: 2rem 1rem;
     margin: 0 auto;
     margin-top: auto;

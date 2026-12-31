@@ -40,7 +40,7 @@
         "clean:projects": "arpadroid-clean-projects",
         "install:projects": "arpadroid-install-projects",
         "update:projects": "arpadroid-update-projects",
-        "dev": "arpadroid-build --storybook --watch",
+        "dev": "arpadroid-build --storybook --watch --dev",
         "lint": "arpadroid-lint src",
         "test": "arpadroid-test --storybook --jest",
         "t": "npm run test -- --slim",
