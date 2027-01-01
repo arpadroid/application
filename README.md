@@ -11,18 +11,18 @@
 <details class="toc">
 <summary><strong>📑 Table Of Contents</strong></summary>
 
-- [Installation](#installation)
-- [Quick Start](#quick-start)
-- [Standalone Page](#standalone-page)
+- [Installation](#-installation)
+- [Quick Start](#-quick-start)
+- [Standalone Page](#-standalone-page)
 - [Composing Pages and Layouts](#composing-pages-and-layouts)
-- [Standalone Page Layout](#standalone-page-layout)
-- [Routed Application](#routed-application)
-- [Public API](#public-api)
+- [Standalone Page Layout](#-standalone-page-layout)
+- [Routed Application](#-routed-application)
+- [Public API](#-public-api)
 - [TypeScript](#typescript)
 - [Configuration Subpath](#configuration-subpath)
 - [CSS and Assets](#css-and-assets)
-- [Development](#development)
-- [Contributing](#contributing)
+- [Development](#-development)
+- [Contributing](#-contributing)
 - [License](#license)
 
 </details>
