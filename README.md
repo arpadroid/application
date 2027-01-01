@@ -4,9 +4,28 @@
 ![node version](https://img.shields.io/badge/node-%3E%3D22.22.0-lightyellow)
 ![npm version](https://img.shields.io/badge/npm-%3E%3D10.9.3-pink)
 
-> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/application) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/application/issues)
+> **_Links:_** 🌐 [Repository](https://github.com/arpadroid/application) | 📝 [Changelog](CHANGELOG.md) | 🐛 [Issues](https://github.com/arpadroid/application/issues) | 📋 [Custom Elements](custom-elements.json) | 🤝 [Contributing](#contributing)
 
 > Browser application services and web components for Arpadroid pages, layouts, shells, routed applications, and page resources.
+
+<details class="toc">
+<summary><strong>📑 Table Of Contents</strong></summary>
+
+- [Installation](#installation)
+- [Quick Start](#quick-start)
+- [Standalone Page](#standalone-page)
+- [Composing Pages and Layouts](#composing-pages-and-layouts)
+- [Standalone Page Layout](#standalone-page-layout)
+- [Routed Application](#routed-application)
+- [Public API](#public-api)
+- [TypeScript](#typescript)
+- [Configuration Subpath](#configuration-subpath)
+- [CSS and Assets](#css-and-assets)
+- [Development](#development)
+- [Contributing](#contributing)
+- [License](#license)
+
+</details>
 
 ## 📦 Installation
 
@@ -213,11 +232,7 @@ The route story registers a `Router`, configures the context service, and suppli
 ```html
 <app-routes route="/">
     <template>
-        <my-page
-            path="/boomerang-nebula"
-            name="boomerang-nebula"
-            page-title="The Boomerang Nebula"
-        >
+        <my-page path="/boomerang-nebula" name="boomerang-nebula" page-title="The Boomerang Nebula">
             <arpa-zone name="content">
                 <h1>The Boomerang Nebula</h1>
             </arpa-zone>
@@ -353,6 +368,10 @@ npm test
 ```
 
 The `prepublishOnly` script runs clean, dependency restore, build, type-check, lint, and test gates against the installed release environment.
+
+## 🤝 Contributing
+
+Issues and contribution requests should be submitted through the [repository issue tracker](https://github.com/arpadroid/application/issues).
 
 ## License
 
